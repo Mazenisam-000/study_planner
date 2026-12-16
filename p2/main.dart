@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 void main() {
@@ -13,7 +14,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'My Study Planner',
-      theme: ThemeData(primarySwatch: Colors.blue),
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
       home: const HomeScreen(),
     );
   }
@@ -28,11 +31,24 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+
   // LOGIC: Store study goals
   List<Map<String, dynamic>> goals = [
-    {'subject': 'Flutter Development', 'hours': 3, 'done': false},
-    {'subject': 'Database Management', 'hours': 2, 'done': false},
-    {'subject': 'Software Engineering', 'hours': 4, 'done': false},
+    {
+      'subject': 'Flutter Development',
+      'hours': 3,
+      'done': false,
+    },
+    {
+      'subject': 'Database Management',
+      'hours': 2,
+      'done': false,
+    },
+    {
+      'subject': 'Software Engineering',
+      'hours': 4,
+      'done': false,
+    },
   ];
 
   // LOGIC: Toggle goal completion
@@ -52,13 +68,18 @@ class _HomeScreenState extends State<HomeScreen> {
   // LOGIC: Add a sample goal
   void addGoal() {
     setState(() {
-      goals.add({'subject': 'Mobile Development', 'hours': 3, 'done': false});
+      goals.add({
+        'subject': 'Mobile Development',
+        'hours': 3,
+        'done': false,
+      });
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+
       // CONNECTION: AppBar
       appBar: AppBar(
         title: const Text('My Study Planner'),
@@ -73,19 +94,26 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+
             const Text(
               'My Study Goals',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
             ),
 
             const SizedBox(height: 15),
 
             Expanded(
               child: goals.isEmpty
-                  ? const Center(child: Text('No study goals available'))
+                  ? const Center(
+                      child: Text('No study goals available'),
+                    )
                   : ListView.builder(
                       itemCount: goals.length,
                       itemBuilder: (context, index) {
+
                         final goal = goals[index];
 
                         return Card(
@@ -115,6 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             trailing: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
+
                                 Checkbox(
                                   value: goal['done'],
                                   onChanged: (value) {
